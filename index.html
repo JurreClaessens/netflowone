@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | NetFlowOne</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="js/tailwind-config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-sans text-ink antialiased">
+
+<div class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- Zijbalk -->
+  <aside class="md:w-60 md:shrink-0 bg-panel border-b md:border-b-0 md:border-r border-line md:min-h-screen">
+    <a href="index.html" class="px-4 py-4 flex items-center gap-3">
+      <img src="images/logo.svg" alt="" width="36" height="36" class="h-9 w-9">
+      <span><span class="block font-semibold leading-tight">NetFlowOne</span><span class="block text-xs text-muted">Netwerkbeheer in de cloud</span></span>
+    </a>
+    <nav class="px-2 pb-3 md:pb-0 flex md:flex-col gap-1 overflow-x-auto" aria-label="Hoofdmenu">
+      <a href="index.html" class="tab whitespace-nowrap rounded-md px-3 py-2.5 text-sm text-ink" aria-current="page">Dashboard</a>
+      <a href="apparaten.html" class="tab whitespace-nowrap rounded-md px-3 py-2.5 text-sm text-ink">Apparaten</a>
+      <a href="netwerkkaart.html" class="tab whitespace-nowrap rounded-md px-3 py-2.5 text-sm text-ink">Netwerkkaart</a>
+      <a href="meldingen.html" class="tab whitespace-nowrap rounded-md px-3 py-2.5 text-sm text-ink">Meldingen <span class="ml-1 rounded-full bg-red-600 text-white text-xs px-1.5 py-0.5">3</span></a>
+      <a href="firmware.html" class="tab whitespace-nowrap rounded-md px-3 py-2.5 text-sm text-ink">Firmware</a>
+      <a href="apparaat-toevoegen.html" class="tab whitespace-nowrap rounded-md px-3 py-2.5 text-sm text-ink">Apparaat toevoegen</a>
+      <a href="werking.html" class="tab whitespace-nowrap rounded-md px-3 py-2.5 text-sm text-ink">Werking</a>
+    </nav>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- Bovenbalk -->
+    <header class="bg-panel border-b border-line px-4 md:px-8 py-3 flex flex-wrap items-center gap-3 justify-between">
+      <div class="flex items-center gap-2 text-sm"><span class="font-semibold">Demo Bedrijf</span><span class="text-muted">/ 3 locaties</span></div>
+      <div class="flex items-center gap-3 flex-1 justify-end">
+        <form id="gform" class="flex-1 max-w-md" role="search"><label for="gsearch" class="sr-only">Zoek in alle apparaten</label>
+          <input id="gsearch" type="search" placeholder="Zoek apparaten, locaties of IP-adressen" class="w-full rounded-md border border-line bg-ground px-3 py-2 text-sm"></form>
+        <a href="meldingen.html" class="relative rounded-md border border-line p-2 hover:bg-ground" aria-label="3 open meldingen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f1b2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+          <span class="absolute -top-1 -right-1 rounded-full bg-red-600 text-white text-[10px] leading-none px-1.5 py-1">3</span></a>
+        <div class="flex items-center gap-2"><span class="h-9 w-9 rounded-full bg-ink text-white grid place-items-center text-sm font-semibold" aria-hidden="true">D1</span>
+          <div class="hidden sm:block leading-tight"><p class="text-sm font-medium">demo1</p><p class="text-xs text-muted">Beheerder</p></div></div>
+      </div>
+    </header>
+
+    <main class="flex-1 min-w-0 p-4 md:p-8">
+<section id="v-dashboard" aria-labelledby="h-dashboard">
+    <header class="flex flex-wrap items-end justify-between gap-3 mb-6">
+      <div><h1 id="h-dashboard" class="text-2xl font-semibold">Dashboard</h1><p class="text-sm text-muted">Alle locaties en alle merken in één overzicht</p></div>
+      <label class="text-sm text-muted flex items-center gap-2">Locatie
+        <select class="rounded-md border border-line bg-panel px-3 py-2 text-ink text-sm"><option>Alle locaties</option><option>Hoofdkantoor Locatie A</option><option>Magazijn Locatie B</option><option>Winkel Locatie C</option></select>
+      </label>
+    </header>
+
+    <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 mb-6">
+      <div class="bg-panel border border-line rounded-lg p-4"><p class="text-sm text-muted">Apparaten online</p><p class="text-3xl font-semibold mt-1 font-mono"><span id="onl">46</span> <span class="text-base text-muted">/ <span id="tot">49</span></span></p></div>
+      <div class="bg-panel border border-line rounded-lg p-4"><p class="text-sm text-muted">Beschikbaarheid, 30 dagen</p><p class="text-3xl font-semibold mt-1 font-mono">99,4%</p></div>
+      <div class="bg-panel border border-line rounded-lg p-4"><p class="text-sm text-muted">Verbonden gebruikers</p><p id="users" class="text-3xl font-semibold mt-1 font-mono">212</p></div>
+      <div class="bg-panel border border-line rounded-lg p-4 border-l-4 border-l-red-600"><p class="text-sm text-muted">Open meldingen</p><p class="text-3xl font-semibold mt-1 font-mono">3</p></div>
+    </div>
+
+    <div class="grid xl:grid-cols-3 gap-4 mb-6">
+      <div class="xl:col-span-2 bg-panel border border-line rounded-lg p-4">
+        <div class="flex items-baseline justify-between mb-2"><h2 class="font-semibold">Netwerkverkeer, laatste 24 uur</h2><p class="text-xs text-muted">Alle merken samen, nu <span id="live" class="font-mono text-ink font-medium">286</span> Mbit/s</p></div>
+        <svg viewBox="0 0 600 170" class="w-full h-auto" role="img" aria-label="Lijngrafiek van het verkeer: laag 's nachts, piek rond 14 uur van 420 Mbit/s">
+          <g stroke="#dde3ec" stroke-width="1"><line x1="40" y1="20" x2="590" y2="20"/><line x1="40" y1="65" x2="590" y2="65"/><line x1="40" y1="110" x2="590" y2="110"/><line x1="40" y1="150" x2="590" y2="150"/></g>
+          <g font-size="10" fill="#56637a" font-family="IBM Plex Mono"><text x="6" y="24">500</text><text x="6" y="69">340</text><text x="6" y="114">170</text><text x="14" y="154">0</text>
+            <text x="40" y="167">00u</text><text x="177" y="167">06u</text><text x="315" y="167">12u</text><text x="452" y="167">18u</text><text x="570" y="167">24u</text></g>
+          <path d="M40 140 L95 138 L150 134 L205 118 L260 80 L315 52 L370 40 L425 62 L480 58 L535 96 L590 128 L590 150 L40 150 Z" fill="#0b6e8a" fill-opacity="0.12"/>
+          <path d="M40 140 L95 138 L150 134 L205 118 L260 80 L315 52 L370 40 L425 62 L480 58 L535 96 L590 128" fill="none" stroke="#0b6e8a" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="370" cy="40" r="4.5" fill="#0b6e8a"/><text x="378" y="34" font-size="11" fill="#0f1b2d" font-family="IBM Plex Mono">piek 420</text>
+        </svg>
+      </div>
+      <div class="bg-panel border border-line rounded-lg p-4">
+        <h2 class="font-semibold mb-3">Apparaten per merk</h2>
+        <ul class="space-y-3 text-sm" id="brandbars"></ul>
+      </div>
+    </div>
+
+    <div class="bg-panel border border-line rounded-lg">
+      <div class="p-4 border-b border-line flex items-center justify-between"><h2 class="font-semibold">Aandacht nodig</h2><a href="#meldingen" class="text-sm text-accent underline underline-offset-2">Alle meldingen</a></div>
+      <ul class="divide-y divide-line text-sm" id="attention"></ul>
+    </div>
+  </section>
+    </main>
+
+    <footer class="border-t border-line bg-panel px-4 md:px-8 py-3 text-xs text-muted flex flex-wrap gap-x-6 gap-y-1 justify-between">
+      <span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-green-600"></span>Verbonden met de cloud &middot; laatst gesynchroniseerd <span id="sync" class="font-mono">0</span> s geleden</span>
+      <span class="font-mono">NetFlowOne 2.4.1 &middot; regio EU-West</span>
+    </footer>
+  </div>
+</div>
+
+<div id="toasts" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-80 flex flex-col gap-2 z-50" aria-live="polite"></div>
+
+<!-- Detailscherm van een apparaat -->
+<dialog id="dlg" class="rounded-xl border border-line p-0 w-[min(860px,calc(100vw-32px))] max-h-[90vh] overflow-y-auto backdrop:bg-black/40" aria-labelledby="d-title">
+  <div class="p-5 sm:p-6">
+    <div class="flex items-start justify-between gap-4 mb-4">
+      <div><h2 id="d-title" class="text-xl font-semibold"></h2><p id="d-sub" class="text-sm text-muted"></p></div>
+      <button type="button" id="d-close" class="rounded-md border border-line px-3 py-1.5 text-sm hover:bg-ground">Sluiten</button>
+    </div>
+    <div id="d-body"></div>
+  </div>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/* NetFlowOne: stijlen die Tailwind niet zelf levert */
+:root { color-scheme: light; }
+html, body { background:#f1f4f8; color:#0f1b2d; }
+.tab[aria-current="page"] { background:#e1f1f6; color:#0b6e8a; font-weight:600; }
+.chip[aria-pressed="true"] { background:#0f1b2d; color:#fff; border-color:#0f1b2d; }
+:focus-visible { outline:2px solid #0b6e8a; outline-offset:2px; }
+tbody tr:hover { background:#f6f8fb; }

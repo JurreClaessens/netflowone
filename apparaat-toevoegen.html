@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apparaat toevoegen | NetFlowOne</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="js/tailwind-config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-sans text-ink antialiased">
+
+<div class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- Zijbalk -->
+  <aside class="md:w-60 md:shrink-0 bg-panel border-b md:border-b-0 md:border-r border-line md:min-h-screen">
+    <a href="index.html" class="px-4 py-4 flex items-center gap-3">
+      <img src="images/logo.svg" alt="" width="36" height="36" class="h-9 w-9">
+      <span><span class="block font-semibold leading-tight">NetFlowOne</span><span class="block text-xs text-muted">Netwerkbeheer in de cloud</span></span>
+    </a>
+    <nav class="px-2 pb-3 md:pb-0 flex md:flex-col gap-1 overflow-x-auto" aria-label="Hoofdmenu">
+      <a href="index.html" class="tab whitespace-nowrap rounded-md px-3 py-2.5 text-sm text-ink">Dashboard</a>
+      <a href="apparaten.html" class="tab whitespace-nowrap rounded-md px-3 py-2.5 text-sm text-ink">Apparaten</a>
+      <a href="netwerkkaart.html" class="tab whitespace-nowrap rounded-md px-3 py-2.5 text-sm text-ink">Netwerkkaart</a>
+      <a href="meldingen.html" class="tab whitespace-nowrap rounded-md px-3 py-2.5 text-sm text-ink">Meldingen <span class="ml-1 rounded-full bg-red-600 text-white text-xs px-1.5 py-0.5">3</span></a>
+      <a href="firmware.html" class="tab whitespace-nowrap rounded-md px-3 py-2.5 text-sm text-ink">Firmware</a>
+      <a href="apparaat-toevoegen.html" class="tab whitespace-nowrap rounded-md px-3 py-2.5 text-sm text-ink" aria-current="page">Apparaat toevoegen</a>
+      <a href="werking.html" class="tab whitespace-nowrap rounded-md px-3 py-2.5 text-sm text-ink">Werking</a>
+    </nav>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- Bovenbalk -->
+    <header class="bg-panel border-b border-line px-4 md:px-8 py-3 flex flex-wrap items-center gap-3 justify-between">
+      <div class="flex items-center gap-2 text-sm"><span class="font-semibold">Demo Bedrijf</span><span class="text-muted">/ 3 locaties</span></div>
+      <div class="flex items-center gap-3 flex-1 justify-end">
+        <form id="gform" class="flex-1 max-w-md" role="search"><label for="gsearch" class="sr-only">Zoek in alle apparaten</label>
+          <input id="gsearch" type="search" placeholder="Zoek apparaten, locaties of IP-adressen" class="w-full rounded-md border border-line bg-ground px-3 py-2 text-sm"></form>
+        <a href="meldingen.html" class="relative rounded-md border border-line p-2 hover:bg-ground" aria-label="3 open meldingen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f1b2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+          <span class="absolute -top-1 -right-1 rounded-full bg-red-600 text-white text-[10px] leading-none px-1.5 py-1">3</span></a>
+        <div class="flex items-center gap-2"><span class="h-9 w-9 rounded-full bg-ink text-white grid place-items-center text-sm font-semibold" aria-hidden="true">D1</span>
+          <div class="hidden sm:block leading-tight"><p class="text-sm font-medium">demo1</p><p class="text-xs text-muted">Beheerder</p></div></div>
+      </div>
+    </header>
+
+    <main class="flex-1 min-w-0 p-4 md:p-8">
+<section id="v-toevoegen" aria-labelledby="h-toevoegen">
+    <header class="mb-5"><h1 id="h-toevoegen" class="text-2xl font-semibold">Apparaat toevoegen</h1><p class="text-sm text-muted">Kies het merk. De controller zoekt zelf de juiste manier om te verbinden.</p></header>
+    <div class="grid lg:grid-cols-2 gap-4">
+      <form id="form" class="bg-panel border border-line rounded-lg p-5 space-y-4">
+        <div><label for="f-merk" class="block text-sm font-medium mb-1">Merk</label>
+          <select id="f-merk" class="w-full rounded-md border border-line bg-panel px-3 py-2 text-sm"><option>UniFi</option><option>TP-Link Omada</option><option>MikroTik</option><option>Cisco Meraki</option><option>Zyxel</option></select></div>
+        <div><label for="f-naam" class="block text-sm font-medium mb-1">Naam van het apparaat</label>
+          <input id="f-naam" type="text" value="Switch lokaal 2.14" class="w-full rounded-md border border-line px-3 py-2 text-sm"></div>
+        <div><label for="f-ip" class="block text-sm font-medium mb-1">IP-adres</label>
+          <input id="f-ip" type="text" value="192.168.20.14" class="w-full rounded-md border border-line px-3 py-2 text-sm font-mono"></div>
+        <div><label for="f-loc" class="block text-sm font-medium mb-1">Locatie</label>
+          <select id="f-loc" class="w-full rounded-md border border-line bg-panel px-3 py-2 text-sm"><option>Hoofdkantoor Locatie A</option><option>Magazijn Locatie B</option><option>Winkel Locatie C</option></select></div>
+        <button type="submit" class="rounded-md bg-accent text-white text-sm font-semibold px-4 py-2.5 hover:bg-[#095a72]">Apparaat verbinden</button>
+              </form>
+      <div class="bg-panel border border-line rounded-lg p-5">
+        <h2 class="font-semibold mb-3">Zo werkt het</h2>
+        <ol class="space-y-4 text-sm">
+          <li class="flex gap-3"><span class="h-6 w-6 shrink-0 rounded-full bg-accentsoft text-accent grid place-items-center font-semibold">1</span><p>Je kiest het merk en geeft het adres van het apparaat in.</p></li>
+          <li class="flex gap-3"><span class="h-6 w-6 shrink-0 rounded-full bg-accentsoft text-accent grid place-items-center font-semibold">2</span><p>De controller gebruikt achter de schermen de taal van dat merk. Jij ziet overal dezelfde knoppen.</p></li>
+          <li class="flex gap-3"><span class="h-6 w-6 shrink-0 rounded-full bg-accentsoft text-accent grid place-items-center font-semibold">3</span><p>Het apparaat verschijnt in de lijst en op het dashboard, naast al je andere merken.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+    </main>
+
+    <footer class="border-t border-line bg-panel px-4 md:px-8 py-3 text-xs text-muted flex flex-wrap gap-x-6 gap-y-1 justify-between">
+      <span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-green-600"></span>Verbonden met de cloud &middot; laatst gesynchroniseerd <span id="sync" class="font-mono">0</span> s geleden</span>
+      <span class="font-mono">NetFlowOne 2.4.1 &middot; regio EU-West</span>
+    </footer>
+  </div>
+</div>
+
+<div id="toasts" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-80 flex flex-col gap-2 z-50" aria-live="polite"></div>
+
+<!-- Detailscherm van een apparaat -->
+<dialog id="dlg" class="rounded-xl border border-line p-0 w-[min(860px,calc(100vw-32px))] max-h-[90vh] overflow-y-auto backdrop:bg-black/40" aria-labelledby="d-title">
+  <div class="p-5 sm:p-6">
+    <div class="flex items-start justify-between gap-4 mb-4">
+      <div><h2 id="d-title" class="text-xl font-semibold"></h2><p id="d-sub" class="text-sm text-muted"></p></div>
+      <button type="button" id="d-close" class="rounded-md border border-line px-3 py-1.5 text-sm hover:bg-ground">Sluiten</button>
+    </div>
+    <div id="d-body"></div>
+  </div>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/toevoegen.js"></script>
+</body>
+</html>
